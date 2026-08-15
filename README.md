@@ -1,68 +1,56 @@
-# Sistema Financeiro
+🏦 Sistema Financeiro em Java
 
-Projeto de portfólio em Java, no mesmo estilo do Sistema de Biblioteca, explorando
-POO, encapsulamento, separação em pacotes e, agora, **herança**.
+Projeto desenvolvido em Java com o objetivo de praticar conceitos de **Programação Orientada a Objetos (POO)** por meio da construção de um sistema financeiro simples, executado via console.
 
-## Como executar
+O projeto foi desenvolvido como parte do meu processo de aprendizado durante a graduação em **Análise e Desenvolvimento de Sistemas**, buscando transformar os conceitos estudados em aplicações práticas e funcionais.
 
-Compile e rode a partir da pasta `src`:
+---
 
-```bash
-cd src
-javac -d ../bin $(find . -name "*.java")
-cd ../bin
-java sistemafinanceiro.Main
-```
+🎯 Objetivo
 
-Ou, se estiver usando uma IDE (IntelliJ, Eclipse, VS Code), basta importar a pasta
-`sistema-financeiro` como um projeto Java e rodar a classe `Main`.
+Desenvolver um sistema bancário básico capaz de gerenciar clientes e contas, permitindo realizar operações como depósitos, saques e transferências.
 
-## Estrutura
+O principal objetivo do projeto não é criar uma aplicação bancária completa, mas praticar conceitos fundamentais de POO, organização de código e implementação de regras de negócio.
 
-```
-src/sistemafinanceiro/
-├── Main.java
-├── model/
-│   ├── Cliente.java
-│   ├── Conta.java            (abstrata)
-│   ├── ContaCorrente.java    (extends Conta)
-│   └── ContaPoupanca.java    (extends Conta)
-├── service/
-│   └── BancoService.java     (regras de negócio)
-└── view/
-    └── Menu.java             (interação via console)
-```
+---
 
-## Conceitos praticados
+🚀 Funcionalidades
 
-- **Herança**: `ContaCorrente` e `ContaPoupanca` estendem a classe abstrata `Conta`,
-  reaproveitando saldo, número da conta, titular e depósito.
-- **Polimorfismo**: `Conta.sacar()` é abstrato — cada subclasse implementa sua
-  própria regra (a corrente considera o limite de cheque especial, a poupança não).
-  O `BancoService` chama `conta.sacar(valor)` sem saber qual subtipo está por trás.
-- **Encapsulamento**: atributos como `saldo` são privados e só podem ser alterados
-  através de métodos da própria classe (`depositar`, `debitar`).
-- **Abstração**: `Conta` não pode ser instanciada diretamente — só faz sentido
-  como uma conta corrente ou poupança.
-- **Separação de responsabilidades**: `model` guarda dados e regras próprias de
-  cada entidade, `service` concentra a lógica de negócio, `view` cuida só da
-  interação com o usuário.
+👤 Clientes
 
-## Regras de negócio implementadas
+- Cadastrar cliente
+- Listar clientes
+- Buscar cliente
+- Excluir cliente
+- Impedir a exclusão de clientes que possuem contas ativas
 
-- Um saque não pode ultrapassar o saldo disponível (ou saldo + limite, na conta
-  corrente).
-- Uma transferência só ocorre se a conta de origem tiver saldo suficiente para o
-  saque — a transferência primeiro tenta sacar da origem, e só deposita no destino
-  se o saque for bem-sucedido.
-- Toda conta pertence a um cliente já cadastrado.
-- Um cliente não pode ser excluído se ainda tiver contas ativas.
+🏦 Contas
 
-## Possíveis evoluções (para você exercitar mais)
+- Criar conta corrente
+- Criar conta poupança
+- Listar contas
+- Buscar conta
+- Consultar saldo
 
-- Persistência em arquivo (CSV/texto), como no projeto de chamada pública.
-- Histórico de transações por conta (lista de extratos).
-- Validação de CPF.
-- Testes unitários para as regras de saque/transferência.
-- Uma terceira subclasse de `Conta` (ex.: `ContaInvestimento`) para reforçar o
-  polimorfismo.
+💰 Operações financeiras
+
+- Depositar
+- Sacar
+- Transferir valores
+- Aplicar regras diferentes para conta corrente e conta poupança
+
+---
+
+🧠 Conceitos de POO praticados
+
+- Programação Orientada a Objetos (POO)
+- Encapsulamento
+- Construtores
+- Collections (ArrayList)
+- Organização em pacotes
+- Separação de responsabilidades
+- CRUD em console
+- Relacionamento entre objetos
+- Entrada e saída de dados com Scanner
+- Herança (entre contas)
+- Versionamento com Git e GitHub
